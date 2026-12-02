@@ -1,7 +1,7 @@
-const CACHE_NAME = 'peoples-dental-v2';
+const CACHE_NAME = 'skinclue-v1';
 const ASSETS_TO_CACHE = [
-  '/booking.html',
-  '/privacy.html',
+  '/booking/',
+  '/privacy/',
   '/booking-manifest.json',
   '/clinic-logo.png'
 ];

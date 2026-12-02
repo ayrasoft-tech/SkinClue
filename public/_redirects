@@ -1,0 +1,11 @@
+/admin          /admin/index.html      200
+/admin/*        /admin/index.html      200
+/reception      /reception/index.html  200
+/reception/*    /reception/index.html  200
+/booking        /booking/index.html    200
+/booking.html   /booking/              301
+/register       /register/index.html   200
+/register.html  /register/             301
+/privacy        /privacy/index.html    200
+/privacy.html   /privacy/              301
+/*              /404.html              404

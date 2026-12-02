@@ -1,0 +1,81 @@
+# ==============================================================================
+# Apache Configuration for SkinClue (https://skinclue.in)
+# Unified Routing, Performance, Caching, HTTPS enforcement, Security & SEO
+# ==============================================================================
+
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # 1. Redirect www to non-www
+    RewriteCond %{HTTP_HOST} ^www\.skinclue\.in$ [NC]
+    RewriteRule ^(.*)$ https://skinclue.in/$1 [L,R=301]
+
+    # 2. Force HTTPS on production domain (reverse-proxy safe)
+    RewriteCond %{HTTP_HOST} ^skinclue\.in$ [NC]
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteRule ^(.*)$ https://skinclue.in/$1 [L,R=301]
+
+    # 3. Canonical clean URLs for legacy .html links
+    RewriteRule ^booking\.html$ /booking/ [L,R=301]
+    RewriteRule ^register\.html$ /register/ [L,R=301]
+    RewriteRule ^privacy\.html$ /privacy/ [L,R=301]
+
+    # 4. Serve /admin and /reception even without trailing slash & support sub-routes
+    RewriteCond %{REQUEST_URI} ^/admin(?:/.*)?$ [NC]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ /admin/index.html [L]
+
+    RewriteCond %{REQUEST_URI} ^/reception(?:/.*)?$ [NC]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ /reception/index.html [L]
+</IfModule>
+
+# 5. Browser Caching (Core Web Vitals - LCP & Performance)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 month"
+
+    # HTML & Service Worker (never aggressively cache SW or HTML)
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType application/manifest+json "access plus 1 hour"
+
+    # CSS & JavaScript
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+
+    # Images
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+
+    # Fonts
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+</IfModule>
+
+# 6. Gzip / Deflate Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css
+    AddOutputFilterByType DEFLATE application/javascript text/javascript application/json application/manifest+json
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# 7. Security Headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# 8. Custom 404 Page
+ErrorDocument 404 /404.html

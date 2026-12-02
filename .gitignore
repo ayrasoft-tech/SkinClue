@@ -11,6 +11,9 @@ node_modules
 dist
 dist-ssr
 *.local
+archive
+*.docx
+~$*
 
 # Environment variables (Firebase keys — never commit these!)
 .env

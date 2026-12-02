@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { collection, getDocs, doc, getDoc, addDoc } from 'firebase/firestore';
 import { db } from './firebase';
 import { motion, AnimatePresence } from 'framer-motion';
-import { RefreshCw, Clock, Calendar as CalIcon, CheckSquare, BarChart2, Download } from 'lucide-react';
+import { RefreshCw, Clock, Calendar as CalIcon, CheckSquare } from 'lucide-react';
 import './App.css';
 
 function ReceptionApp({ onLogout }) {
@@ -76,8 +76,6 @@ function ReceptionApp({ onLogout }) {
   };
 
 
-  const currentMonthLabel = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, '0')}`;
-
   return (
     <div style={{ padding: '15px', backgroundColor: '#f0fdfa', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <div style={{ maxWidth: '1100px', margin: '0 auto', width: '100%', flex: 1 }}>
@@ -86,7 +84,7 @@ function ReceptionApp({ onLogout }) {
         <div className="navbar" style={{ display: 'flex', flexDirection: 'column', gap: '15px', marginBottom: '20px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', justifyContent: 'center', width: '100%' }}>
             <img src="/clinic-logo.png" alt="Logo" style={{ width: '35px' }} />
-            <h1 className="navbar-title" style={{ margin: 0, color: '#0f766e', fontSize: '24px' }}>Confidential Multispeciality Dental Clinic</h1>
+            <h1 className="navbar-title" style={{ margin: 0, color: '#0f766e', fontSize: '24px' }}> SkinClue – Dermatology Clinic</h1>
           </div>
           <div className="navbar-controls" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <motion.button animate={{ rotate: isRefreshing ? 360 : 0 }} transition={{ repeat: isRefreshing ? Infinity : 0, duration: 0.6 }} onClick={refreshData} style={{ padding: '10px', borderRadius: '50%', border: 'none', background: 'white', color: '#0d9488', cursor: 'pointer', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
@@ -98,7 +96,7 @@ function ReceptionApp({ onLogout }) {
               <button onClick={() => setActiveTab('todo')} style={{ display: 'flex', alignItems: 'center', gap: '5px', padding: '8px 15px', borderRadius: '12px', border: 'none', cursor: 'pointer', background: activeTab === 'todo' ? '#0d9488' : 'transparent', color: activeTab === 'todo' ? 'white' : '#64748b', fontWeight: '700' }}><CheckSquare size={16} /> To-Do</button>
             </div>
             <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-              <a href="/register.html" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 15px', borderRadius: '12px', border: 'none', background: '#ccfbf1', color: '#0f766e', fontWeight: '700', fontSize: '14px', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+              <a href="/register/" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 15px', borderRadius: '12px', border: 'none', background: '#ccfbf1', color: '#0f766e', fontWeight: '700', fontSize: '14px', textDecoration: 'none', whiteSpace: 'nowrap' }}>
                 📅 Register Patient
               </a>
               <button onClick={() => onLogout()} style={{ padding: '8px 15px', borderRadius: '12px', border: '1px solid #fee2e2', color: '#ef4444', background: 'white', fontWeight: '700', cursor: 'pointer' }}>Logout</button>

@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Download, Lock, User, Eye, EyeOff, AlertCircle, ShieldCheck } from 'lucide-react';
 import App from './App';
 import ReceptionApp from './ReceptionApp';
 
 export default function RootApp() {
+  const isReceptionRoute = typeof window !== 'undefined' && window.location.pathname.toLowerCase().startsWith('/reception');
+
   const [isAuthenticated, setIsAuthenticated] = useState(() => {
     try {
       const sessionAuth = sessionStorage.getItem('dentos_web_auth');
@@ -48,25 +50,26 @@ export default function RootApp() {
 
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [showIosModal, setShowIosModal] = useState(false);
-  const [isInstalled, setIsInstalled] = useState(false);
+  const [isInstalled, setIsInstalled] = useState(() => (
+    typeof window !== 'undefined' &&
+    (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true)
+  ));
 
   // PWA install prompt capture
   useEffect(() => {
-    if (window.matchMedia('(display-mode: standalone)').matches ||
-      window.navigator.standalone === true) {
-      setIsInstalled(true);
-      return;
-    }
+    if (isInstalled) return;
     const handler = (e) => {
       e.preventDefault();
       setDeferredPrompt(e);
     };
+    const onInstalled = () => setIsInstalled(true);
     window.addEventListener('beforeinstallprompt', handler);
-    window.addEventListener('appinstalled', () => setIsInstalled(true));
+    window.addEventListener('appinstalled', onInstalled);
     return () => {
       window.removeEventListener('beforeinstallprompt', handler);
+      window.removeEventListener('appinstalled', onInstalled);
     };
-  }, []);
+  }, [isInstalled]);
 
   const handleInstallClick = async () => {
     const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -157,15 +160,6 @@ export default function RootApp() {
     }));
   };
 
-  const autofillDemo = (roleName) => {
-    setErrorMessage('');
-    if (roleName === 'doctor') {
-      setLoginInput({ username: 'doctor', password: 'secure123' });
-    } else {
-      setLoginInput({ username: 'reception', password: 'secure123' });
-    }
-  };
-
   if (!isAuthenticated) {
     return (
       <div style={{
@@ -214,7 +208,7 @@ export default function RootApp() {
                 background: '#10b981',
                 boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.2)'
               }} />
-              Clinical Portal
+              {isReceptionRoute ? 'Reception Portal' : 'Clinical Portal'}
             </span>
           </div>
 
@@ -240,7 +234,7 @@ export default function RootApp() {
               margin: '0 0 4px 0',
               letterSpacing: '-0.3px'
             }}>
-              Confidental Clinic
+              SkinClue – Dermatology Clinic
             </h2>
             <p style={{
               color: '#64748b',
@@ -248,7 +242,7 @@ export default function RootApp() {
               margin: 0,
               fontWeight: '500'
             }}>
-              Multi-Speciality Dental Clinic • Web Portal
+              {isReceptionRoute ? 'Reception Desk Login' : 'Admin & Doctor Portal'}
             </p>
           </div>
 
@@ -295,7 +289,7 @@ export default function RootApp() {
                 <User size={18} style={{ position: 'absolute', left: '14px', color: '#94a3b8', pointerEvents: 'none' }} />
                 <input
                   type="text"
-                  placeholder="e.g. doctor or reception"
+                  placeholder={isReceptionRoute ? 'e.g. reception' : 'e.g. doctor or reception'}
                   value={loginForm.username}
                   autoComplete="username"
                   autoCapitalize="none"
@@ -446,66 +440,7 @@ export default function RootApp() {
             </button>
           </form>
 
-          {/* Quick Demo Autofill Helpers */}
-          <div style={{
-            margin: '20px 0 0',
-            padding: '12px 14px',
-            backgroundColor: '#f8fafc',
-            borderRadius: '14px',
-            border: '1px solid #e2e8f0',
-            textAlign: 'center'
-          }}>
-            <p style={{ margin: '0 0 8px', fontSize: '11px', fontWeight: '700', color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Quick Demo Access
-            </p>
-            <div style={{ display: 'flex', gap: '8px', justifyContent: 'center' }}>
-              <button
-                type="button"
-                onClick={() => autofillDemo('doctor')}
-                style={{
-                  flex: 1,
-                  padding: '7px 10px',
-                  background: 'white',
-                  border: '1px solid #ccfbf1',
-                  borderRadius: '10px',
-                  fontSize: '12px',
-                  fontWeight: '700',
-                  color: '#0f766e',
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '4px'
-                }}
-              >
-                👨‍⚕️ Doctor
-              </button>
-              <button
-                type="button"
-                onClick={() => autofillDemo('reception')}
-                style={{
-                  flex: 1,
-                  padding: '7px 10px',
-                  background: 'white',
-                  border: '1px solid #ccfbf1',
-                  borderRadius: '10px',
-                  fontSize: '12px',
-                  fontWeight: '700',
-                  color: '#0f766e',
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '4px'
-                }}
-              >
-                👩‍💼 Reception
-              </button>
-            </div>
-            <p style={{ margin: '8px 0 0', fontSize: '11px', color: '#94a3b8' }}>
-              Passcode: <code style={{ background: '#ede9fe', color: '#5b21b6', padding: '1px 5px', borderRadius: '4px' }}>secure123</code>
-            </p>
-          </div>
+
 
           {/* Install App Button on Login Screen */}
           {!isInstalled && (
@@ -532,6 +467,20 @@ export default function RootApp() {
               </button>
             </div>
           )}
+
+          <div style={{ marginTop: '16px', textAlign: 'center' }}>
+            <a
+              href="/"
+              style={{
+                fontSize: '13px',
+                color: '#64748b',
+                textDecoration: 'none',
+                fontWeight: '600'
+              }}
+            >
+              &larr; Back to SkinClue Website
+            </a>
+          </div>
         </motion.div>
 
         {/* iOS Install Instructions Modal */}

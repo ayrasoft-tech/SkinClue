@@ -1,8 +1,8 @@
 {
-  "name": "Confidential Multispeciality Dental Clinic",
+  "name": "SkinClue – Dermatology Clinic",
   "short_name": "Book Appointment",
-  "description": "Book your dental appointment at Confidential Multispeciality Dental Clinic quickly and easily.",
-  "start_url": "/booking.html",
+  "description": "Book your dermatology appointment at SkinClue – Dermatology Clinic quickly and easily.",
+  "start_url": "/booking/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
