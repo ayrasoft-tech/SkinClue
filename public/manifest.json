@@ -1,0 +1,21 @@
+{
+  "short_name": "SkinClue Admin",
+  "name": "SkinClue – Dermatology Clinic Admin Portal",
+  "start_url": "/admin/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0d9488",
+  "background_color": "#f0fdfa",
+  "icons": [
+    {
+      "src": "/clinic-logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/clinic-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

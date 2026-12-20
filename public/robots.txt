@@ -1,0 +1,20 @@
+# Robots.txt for SkinClue Clinic (https://skinclue.in)
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /reception
+Disallow: /register
+Disallow: /assets/images/patient_
+
+# Allow Googlebot and Bingbot full crawl access to public pages
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# XML Sitemap reference
+Sitemap: https://skinclue.in/sitemap.xml
